@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guhan Venkat</title>
+<link rel="icon" href="data:,">
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+/* the gate as the very first paint (T7, 2026-11-02: a cold load sat black until every module had loaded); intro.js
+   replaces it with the same gate, which then fills its loading line */
+@font-face { font-family: 'Card SC'; font-weight: 450; src: url(/assets/ebg-card-sc-450-D0apBnD0.woff2) format('woff2'); }
+@font-face { font-family: 'Card SC'; font-weight: 580; src: url(/assets/ebg-card-sc-580-G9grRbMk.woff2) format('woff2'); }
+.pregate { position: fixed; inset: 0; display: grid; place-items: center; color: #2a201a; font-family: 'Card SC', Georgia, serif; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(120% 95% at 18% 12%, rgba(255,252,245,.9), rgba(255,252,245,0) 62%), linear-gradient(162deg, #eee7d9 0%, #e5ddcc 52%, #d6cdbb 100%); }
+.pregate .inner { display: grid; justify-items: center; gap: clamp(22px, 3.4vh, 38px); text-align: center; }
+.pregate .name { font-size: clamp(15px, 1.55vw, 27px); letter-spacing: .62em; margin-right: -.62em; white-space: nowrap; font-weight: 450; }
+.pregate .name b { font-weight: 580; margin-left: .9em; }
+.pregate .glyph { width: clamp(34px, 2.9vw, 50px); aspect-ratio: 1.42; opacity: .9; animation: pgh 7s linear infinite;
+  background: url(/assets/brain-depth-DwmPGNnW.png) center / contain no-repeat, linear-gradient(115deg, #ff9a9a, #ffd88a 25%, #96f0bf 45%, #8ccfff 65%, #c99aff 85%, #ff9a9a);
+  background-blend-mode: soft-light, normal; -webkit-mask: url(/assets/brain-depth-DwmPGNnW.png) center / contain no-repeat; mask: url(/assets/brain-depth-DwmPGNnW.png) center / contain no-repeat; }
+@keyframes pgh { to { filter: hue-rotate(360deg); } }
+.pregate .bar { width: clamp(90px, 8vw, 140px); height: 1px; background: rgba(42, 32, 26, .14); margin-top: calc(-1 * clamp(10px, 1.6vh, 18px)); }
+.pregate .cta { font-size: clamp(10.5px, .78vw, 13px); letter-spacing: .44em; margin-right: -.44em; color: rgba(42, 32, 26, .62); white-space: nowrap; animation: pg 1.6s ease-in-out infinite; }
+.pregate .cta.err { animation: none; cursor: pointer; }
+@keyframes pg { 50% { opacity: .35; } }
+</style>
+  <script type="module" crossorigin src="/assets/intro-DQ2UEwnu.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-CLcXU_4U.js">
+</head>
+<body>
+<div id="intro"><div class="pregate"><div class="inner"><div class="name">GUHAN<b>VENKAT</b></div><div class="glyph"></div><div class="cta">loading</div><div class="bar"></div></div></div></div>
+</body>
+</html>

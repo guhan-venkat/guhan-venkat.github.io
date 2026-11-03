@@ -1,0 +1,169 @@
+{
+ "zebrafish": [
+  {
+   "src": "zf_0.jpg",
+   "w": 720,
+   "h": 281,
+   "fish": [
+    0.0938,
+    0.2402,
+    0.875,
+    0.7002
+   ],
+   "zoom": [
+    0.3125,
+    0.3538,
+    0.6541,
+    0.6145
+   ],
+   "credit": "Public domain, Soulkeeper / Wikimedia Commons"
+  },
+  {
+   "src": "zf_1.jpg",
+   "w": 720,
+   "h": 636,
+   "fish": [
+    0.347,
+    0.5246,
+    0.8733,
+    0.6912
+   ],
+   "zoom": [
+    0.4721,
+    0.57,
+    0.7553,
+    0.6502
+   ],
+   "credit": "CC BY-SA 2.0, Flickr user 33247428@N08 / Wikimedia Commons"
+  },
+  {
+   "src": "zf_2.jpg",
+   "w": 720,
+   "h": 376,
+   "fish": [
+    0.1765,
+    0.3647,
+    0.8317,
+    0.6977
+   ],
+   "zoom": [
+    0.3696,
+    0.4329,
+    0.6957,
+    0.5911
+   ],
+   "credit": "CC BY-SA 2.0, Flickr user 33247428@N08 / Wikimedia Commons"
+  },
+  {
+   "src": "zf_3.jpg",
+   "w": 720,
+   "h": 493,
+   "fish": [
+    0.3439,
+    0.3779,
+    0.5728,
+    0.4433
+   ],
+   "zoom": [
+    0.4167,
+    0.392,
+    0.5175,
+    0.4279
+   ],
+   "credit": "CC BY-SA 4.0, CSAR ACE / Wikimedia Commons"
+  }
+ ],
+ "sleap_cage": {
+  "src": "sleap_cage.jpg",
+  "n": 60,
+  "cols": 10,
+  "fw": 300,
+  "fh": 300,
+  "fps": 12,
+  "credit": "Pereira et al. 2022, SLEAP, Nature Methods (CC BY 4.0), Supplementary Video 1"
+ },
+ "sleap_multi": {
+  "src": "sleap_multi.jpg",
+  "n": 60,
+  "cols": 10,
+  "fw": 240,
+  "fh": 240,
+  "fps": 12,
+  "credit": "Pereira et al. 2022, SLEAP, Nature Methods (CC BY 4.0), Supplementary Video 1"
+ },
+ "facemap": {
+  "src": "facemap.jpg",
+  "n": 60,
+  "cols": 10,
+  "fw": 320,
+  "fh": 295,
+  "fps": 12,
+  "credit": "Syeda et al. 2024, Facemap, Nature Neuroscience (CC BY 4.0), Supplementary Video 1"
+ },
+ "innerear": [
+  {
+   "src": "gray920.jpg",
+   "w": 500,
+   "h": 365,
+   "credit": "Gray's Anatomy (1918), public domain, via Wikimedia Commons"
+  },
+  {
+   "src": "gray921.jpg",
+   "w": 600,
+   "h": 469,
+   "credit": "Gray's Anatomy (1918), public domain, via Wikimedia Commons"
+  },
+  {
+   "src": "gray925.jpg",
+   "w": 600,
+   "h": 433,
+   "credit": "Gray's Anatomy (1918), public domain, via Wikimedia Commons"
+  }
+ ],
+ "eeg": {
+  "src": "chb01_03_seizure.i16",
+  "fs": 128,
+  "n": 6144,
+  "channels": [
+   "FP1-F7",
+   "F7-T7",
+   "T7-P7",
+   "P7-O1",
+   "FP1-F3",
+   "F3-C3",
+   "C3-P3",
+   "P3-O1",
+   "FP2-F4",
+   "F4-C4",
+   "C4-P4",
+   "P4-O2",
+   "FP2-F8",
+   "F8-T8",
+   "T8-P8",
+   "P8-O2",
+   "FZ-CZ",
+   "CZ-PZ",
+   "P7-T7",
+   "T7-FT9",
+   "FT9-FT10",
+   "FT10-T8",
+   "T8-P8"
+  ],
+  "t0": 2984,
+  "onset": 2996,
+  "offset": 3036,
+  "alarm": 3017,
+  "alarmSource": "RelSz P3 on the locked CHB-TEST set: detected, latency 21 s (seizure/results/test/t2_chb_test_P3_events.csv)",
+  "units": "uV",
+  "credit": "CHB-MIT Scalp EEG Database (Shoeb & Guttag 2010; Goldberger et al. 2000), PhysioNet, ODC-By 1.0: record chb01_03"
+ },
+ "clip": {
+  "src": "edgerunners_clip.jpg",
+  "n": 111,
+  "cols": 10,
+  "fw": 352,
+  "fh": 198,
+  "fps": 4,
+  "credit": "Cyberpunk: Edgerunners (Studio Trigger / CD PROJEKT RED, Netflix 2022), Guhan's screen recording"
+ }
+}
