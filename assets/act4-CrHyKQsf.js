@@ -1,4 +1,4 @@
-import{b as c,V as oe,H as it,T as Ke,J as Mt,Z as Nt,K as Ot,a as Je,_ as St,d as le,O as zt,r as Ae,S as dt,F as qt,X as Ft,$ as Pt,M as W,P as Oe,s as Te,v as Ie,m as Vt,I as nt,x as ne,Y as Dt,a0 as Wt,Q as fe,G as ke,a1 as Ut,a2 as Ht,a3 as Bt,a4 as _t,a5 as Gt,B as re,E as At,a6 as Kt,t as Xe,a7 as Xt,N as jt,a8 as Et,a9 as Jt,g as $t}from"./intro-CofOjAMf.js";import"./preload-helper-CLcXU_4U.js";const Ct=`
+import{b as c,V as oe,H as it,T as Ke,J as Mt,Z as Nt,K as Ot,a as Je,_ as St,d as le,O as zt,r as Ae,S as dt,F as qt,X as Ft,$ as Pt,M as W,P as Oe,s as Te,v as Ie,m as Vt,I as nt,x as ne,Y as Dt,a0 as Wt,Q as fe,G as ke,a1 as Ut,a2 as Ht,a3 as Bt,a4 as _t,a5 as Gt,B as re,E as At,a6 as Kt,t as Xe,a7 as Xt,N as jt,a8 as Et,a9 as Jt,g as $t}from"./intro-D3qy7jvb.js";import"./preload-helper-CLcXU_4U.js";const Ct=`
 uniform sampler2D tH0; uniform sampler2D tH1; uniform sampler2D tH2; uniform vec3 uExt;   // extents of the three levels
 uniform float uMinLevel;   // seen from high up, the finer maps would alias: 1 skips the 12.5 cm map, 2 the 1 m map too
 float hLevel(sampler2D t, float ext, vec2 p) { return texture2D(t, p / ext + 0.5).r; }
