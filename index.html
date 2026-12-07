@@ -3,22 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guhan Venkat</title>
 <link rel="icon" href="data:,">
-<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-/* the gate as the very first paint (T7, 2026-11-02: a cold load sat black until every module had loaded); intro.js
-   replaces it with the same gate, which then fills its loading line. Pitch black: the site opens on Creation. */
-.pregate { position: fixed; inset: 0; display: grid; place-items: center; color: #8a8478; background: #000; user-select: none; -webkit-user-select: none; }
-.pregate .inner { display: grid; justify-items: center; gap: 18px; text-align: center; }
-.pregate .bar { width: clamp(90px, 8vw, 140px); height: 1px; background: rgba(236, 230, 220, .12); }
-.pregate .cta { font: 12px/1.9 ui-monospace, Menlo, monospace; letter-spacing: .22em; margin-right: -.22em; text-transform: uppercase; color: #8a8478; white-space: nowrap; animation: pg 1.6s ease-in-out infinite; }
-.pregate .cta.err { animation: none; cursor: pointer; }
-@keyframes pg { 50% { opacity: .35; } }
+<title>Guhan Venkat</title>
+<meta name="description" content="Guhan Venkat. I'm 16, and I build AI that understands the brain.">
+<meta name="theme-color" content="#000000">
+<style>
+
+  :root { color-scheme: dark; --ink: #f5f5f5; --paper: #000; --a: #b9c3ff; --b: #f4cdb0;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Inter", "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); -webkit-text-size-adjust: 100%; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  body { position: relative; margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/24px var(--sans); letter-spacing: -.011em;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+    padding: 0 max(1.5rem, env(safe-area-inset-right)) 48vh max(1.5rem, env(safe-area-inset-left)); }
+  #bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; display: block; pointer-events: none; }
+  main { position: relative; max-width: 37rem; margin: 0 auto; z-index: 1; }
+  h1 { position: relative; margin: 0 0 16px; font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -.028em; }
+  h2 { margin: 64px 0 24px; color: var(--a); font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -.02em; }
+  p { margin: 0; text-wrap: pretty; }
+  dl { margin: 0; }
+  .e { position: relative; }
+  .e + .e { margin-top: 40px; }
+  dt { font-weight: 600; }
+  dt span { display: block; font-weight: 400; color: var(--b); }
+  dd { margin: 8px 0 0; text-wrap: pretty; color: #ececee; }
+  /* each organisation's own mark, in one column outside the text */
+  .m { position: absolute; right: 100%; top: -2px; margin-right: 16px; display: flex; gap: 8px; }
+  .m img { display: block; width: 28px; height: 28px; object-fit: contain; }
+  .m .sq { width: 24px; height: 24px; margin: 2px; border-radius: 6px; }
+  .m .wide { width: 32px; height: 32px; margin: -2px; }
+  .m .gh { width: 22px; height: 22px; margin: 3px; filter: invert(1); opacity: .9; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--a) 75%, transparent); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+  button { all: unset; cursor: pointer; display: inline-grid; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--a) 75%, transparent); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+  button > * { grid-area: 1 / 1; transition: opacity 160ms ease; } button.hi { display: inline; } button.hi > span { opacity: 1 !important; } button > :last-child, button.ok > :first-child { opacity: 0; } button.ok > :last-child { opacity: 1; }
+  @media (hover: hover) { a:hover, button:hover { text-decoration-thickness: 2px; } }
+  a:active, button:active { opacity: .6; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 64px; }
+  @media (max-width: 52rem) { .e { padding-left: 44px; } .m { right: auto; left: 0; margin: 0; flex-direction: column; } }
+  /* next.html: the intro, then the painting; the name is the title of the first screen */
+  html.locked, html.locked body { overflow: hidden; height: 100%; }
+  #stage { position: fixed; inset: 0; z-index: 2; pointer-events: none; transform-origin: 0 0; will-change: transform, opacity; mix-blend-mode: screen; }
+  #stage canvas { pointer-events: auto; }
+  #title { position: fixed; left: 0; top: 0; z-index: 3; pointer-events: none; transform-origin: 0 0; display: none; }
+  #title.settled { position: absolute; }
+  .hero { position: relative; height: 30vh; }   /* sized in src/next/main.js: it ends just under the rainbow name, so the column starts there */
+  .cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font: 500 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #8a8478; opacity: 0; transition: opacity 1.2s; }
+  .cue.on { opacity: .8; }
+  main { padding-top: 0; }
+  .cue { display: none; }   /* (no scroll cue: the column is already on the first screen, under the name) */
+  #gate { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; cursor: pointer; background: #000; transition: opacity .6s; }
+  #gate p { margin: 0; font: 12px/1.9 ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; color: #8a8478; text-align: center; }
+  #gate p span { display: block; font-size: 10px; letter-spacing: .18em; color: #4d4943; }
+  #gate.gone { opacity: 0; pointer-events: none; }
+  #gate[hidden] { display: none; }
 </style>
-  <script type="module" crossorigin src="/assets/intro-WIaEwHWv.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/preload-helper-CLcXU_4U.js">
+  <script type="module" crossorigin src="/assets/next-R87I4lp6.js"></script>
 </head>
 <body>
-<div id="intro"><div class="pregate"><div class="inner"><div class="cta">loading</div><div class="bar"></div></div></div></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="stage" aria-hidden="true"></div>
+<canvas id="title" role="img" aria-label="Guhan Venkat"></canvas>
+<div id="gate" hidden><p>click anywhere to begin · sound on<span>scroll to skip</span></p></div>
+<section class="hero"><h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Guhan Venkat</h1><div class="cue">scroll</div></section>
+<main>
+  <p>I'm 16, and I build AI that understands the brain: how it responds to what it sees, when a seizure is coming, and what someone with paralysis is trying to move. Next, I want to decode emotion and consciousness. <a href="https://www.linkedin.com/in/guhan-venkat-591b71362" target="_blank" rel="noopener">Connect with me</a> or <button type="button" class="hi"><span>say hi</span></button>.</p>
+
+  <h2>Building</h2>
+  <dl>
+    <div class="e"><div class="m" aria-hidden="true"><img class="sq" src="/home/logos/presonance.png" alt=""></div>
+      <dt><a href="https://www.presonance.tech" target="_blank" rel="noopener">Presonance</a><span>Founding engineer, backed by Pear VC</span></dt>
+      <dd>We predict how the brain will respond to a piece of content before it ships. I led the image-to-brain model at the core of the product. Its first version beat TRIBE v2, Meta's state-of-the-art model of the brain, and shipped in two weeks.</dd></div>
+    <div class="e"><div class="m" aria-hidden="true"><img class="sq" src="/home/logos/yc.svg" alt=""><img class="sq" src="/home/logos/convexia.png" alt=""></div>
+      <dt><a href="https://www.convexia.bio" target="_blank" rel="noopener">Convexia</a><span>Machine learning engineer, YC S25</span></dt>
+      <dd>I built the model that predicts whether a drug trial will succeed. It ranks a success above a failure 86% of the time on trials it has never seen, and a version of it beat every published model on CT Open's benchmark.</dd></div>
+  </dl>
+
+  <h2>Research</h2>
+  <dl>
+    <div class="e"><div class="m" aria-hidden="true"><img src="/home/logos/harvard-med.png" alt=""><img src="/home/logos/boston-childrens.svg" alt=""></div>
+      <dt><a href="https://hms.harvard.edu" target="_blank" rel="noopener">Harvard</a> and <a href="https://research.childrenshospital.org" target="_blank" rel="noopener">Boston Children's</a><span>EEG epileptology lab</span></dt>
+      <dd>State-of-the-art AI that catches a seizure the moment it begins, better than the model that won last year's international challenge, and a forecasting model that predicts the next one hour by hour, beating its baseline for every patient in its final locked test.</dd></div>
+    <div class="e" data-region="par"><div class="m" aria-hidden="true"></div>
+      <dt>PAR<span>Brain implant decoders</span></dt>
+      <dd>Implant signals drift every day, so people with paralysis have to keep retraining their decoders. Mine retrains itself from the last couple of minutes of brain activity, with no labels. It took first place on FALCON H1, the public benchmark for human implants, and sits at #2 of 24 today.</dd></div>
+    <div class="e" data-region="cable"><div class="m" aria-hidden="true"><img class="gh" src="/home/logos/github.svg" alt=""></div>
+      <dt><a href="https://github.com/UnnatPar/CABLE" target="_blank" rel="noopener">CABLE</a><span>EEG to fMRI, first author</span></dt>
+      <dd>Predicts what an fMRI scanner would see from a cheap EEG cap, in people it has never met. The best in the world at it: r = 0.41 against 0.35 and 0.30 for the best published models, and better for all 22 people.</dd></div>
+    <div class="e"><div class="m" aria-hidden="true"><img src="/home/logos/genelab.png" alt="" class="wide"><img src="/home/logos/michigan-tech.png" alt=""></div>
+      <dt><a href="https://www.nasa.gov/ames/" target="_blank" rel="noopener">NASA Ames</a> and <a href="https://www.mtu.edu" target="_blank" rel="noopener">Michigan Tech</a><span>Spaceflight genomics</span></dt>
+      <dd>Hand-picked by a principal investigator with a joint Harvard and MIT PhD to co-lead the study asking whether we can know what space does to a living body without ever leaving Earth, tested against animals that lived at four levels of gravity aboard the International Space Station.</dd></div>
+    <div class="e"><div class="m" aria-hidden="true"><img src="/home/logos/stanford.svg" alt=""></div>
+      <dt><a href="https://neuroscience.stanford.edu" target="_blank" rel="noopener">Stanford</a><span>Brain stimulation and space radiation</span></dt>
+      <dd>Reading the brain's rhythm in real time so a pulse lands at exactly the right instant, more precisely than the methods labs rely on today. I also built a model of the damage cosmic rays would do to brain circuits on a trip to Mars, from three real brain wiring maps.</dd></div>
+    <div class="e"><div class="m" aria-hidden="true"><img src="/home/logos/illinois.svg" alt=""></div>
+      <dt><a href="https://illinois.edu" target="_blank" rel="noopener">University of Illinois</a><span>Sun Lab, clinical trial prediction</span></dt>
+      <dd>Beat every published method at predicting whether a clinical trial will succeed, in all three phases of the TOP benchmark.</dd></div>
+    <div class="e"><div class="m" aria-hidden="true"><img src="/home/logos/columbia.svg" alt=""></div>
+      <dt><a href="https://www.columbiaradiation.org" target="_blank" rel="noopener">Columbia</a><span>Center for Radiological Research</span></dt>
+      <dd>Working out why tumor cells die differently at the high radiation doses where the textbook model breaks down, with Dr. Igor Shuryak.</dd></div>
+  </dl>
+
+  <h2>Also</h2>
+  <p>Co-authored a brain-computer interface that works for people who never trained it. Three sole-author manuscripts, on balance implants, cancer drug data and RNA language models. NASA Space Apps 2026 Global Nominee. Raised $104,000 for cancer research leading Relay For Life.</p>
+
+  <nav class="links"><a href="https://github.com/guhan-venkat" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/guhan-venkat-591b71362" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="copy"><span>Email</span><span>Copied</span></button></nav>
+</main>
+<script>
+(() => { const mail = "guhan.venkatachalapathi@gmail.com"; let t;
+  for (const b of document.querySelectorAll("#copy, .hi")) b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(mail); } catch { prompt("Copy this address", mail); return; }
+    const hi = b.matches(".hi") && b.firstChild; if (hi) hi.textContent = "email copied"; else b.classList.add("ok");
+    clearTimeout(t); t = setTimeout(() => { document.querySelectorAll(".ok").forEach((x) => x.classList.remove("ok")); document.querySelector(".hi").firstChild.textContent = "say hi"; }, 1600);
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+{
+ "nlines": 5990,
+ "nOutline": 4036,
+ "w": 3524,
+ "h": 1599,
+ "aspect": 2.2038774233896183,
+ "gap": [
+  0.37875,
+  0.4490358126721763
+ ],
+ "mask": [
+  1762,
+  799
+ ],
+ "outline_len": 1.374677277110546,
+ "source": "Michelangelo, The Creation of Adam (c. 1512), Wikimedia Commons, public domain",
+ "brain": "real fsaverage cortex (left pial surface, sulcal depth) fitted into the shroud, after Meshberger FL, JAMA 1990;264(14):1837-41"
+}
