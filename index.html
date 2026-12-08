@@ -44,25 +44,35 @@
   html.locked, html.locked body { overflow: hidden; height: 100%; }
   #stage { position: fixed; inset: 0; z-index: 2; pointer-events: none; transform-origin: 0 0; will-change: transform, opacity; mix-blend-mode: screen; }
   #stage canvas { pointer-events: auto; }
-  #title { position: fixed; left: 0; top: 0; z-index: 3; pointer-events: none; transform-origin: 0 0; display: none; }
-  #title.settled { position: absolute; }
+  #title, #title2 { position: fixed; left: 0; top: 0; z-index: 3; pointer-events: none; transform-origin: 0 0; display: none; }
+  #title.settled, #title2.settled { position: absolute; }
   .hero { position: relative; height: 30vh; }   /* sized in src/next/main.js: it ends just under the rainbow name, so the column starts there */
   .cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font: 500 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #8a8478; opacity: 0; transition: opacity 1.2s; }
   .cue.on { opacity: .8; }
   main { padding-top: 0; }
   .cue { display: none; }   /* (no scroll cue: the column is already on the first screen, under the name) */
-  #gate { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; cursor: pointer; background: #000; transition: opacity .6s; }
+  /* the column stays unpainted from the first frame until the intro hands it over (his call 2026-12-07: it flashed for a
+     couple of seconds on arrival while the intro loaded); the head script sets .intro, src/next/main.js takes over */
+  html.intro main { opacity: 0; }
+  #gate { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; cursor: pointer; background: #000; transition: opacity .6s; opacity: 0; }
+  #gate.on { opacity: 1; }
   #gate p { margin: 0; font: 12px/1.9 ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; color: #8a8478; text-align: center; }
   #gate p span { display: block; font-size: 10px; letter-spacing: .18em; color: #4d4943; }
   #gate.gone { opacity: 0; pointer-events: none; }
   #gate[hidden] { display: none; }
 </style>
-  <script type="module" crossorigin src="/assets/next-R87I4lp6.js"></script>
+<script>
+  // (before the first paint: hide the column unless ?skip; if the intro's script fails, show the page as it is)
+  if (!/[?&]skip(=|&|$)/.test(location.search)) { const h = document.documentElement; h.classList.add('intro');
+    addEventListener('error', () => { if (!(window.__next && window.__next.ready)) h.classList.remove('intro'); }); }
+</script>
+  <script type="module" crossorigin src="/assets/next-DxOY4Wbv.js"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="stage" aria-hidden="true"></div>
 <canvas id="title" role="img" aria-label="Guhan Venkat"></canvas>
+<canvas id="title2" aria-hidden="true"></canvas>
 <div id="gate" hidden><p>click anywhere to begin · sound on<span>scroll to skip</span></p></div>
 <section class="hero"><h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Guhan Venkat</h1><div class="cue">scroll</div></section>
 <main>
